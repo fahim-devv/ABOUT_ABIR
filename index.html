@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD FAHIM | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0a0f1d;
+            --card-bg: #111827;
+            --accent-color: #00bcd4;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+        }
+
+        /* Hero / Friend Section */
+        .friend-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1f293d;
+            margin-bottom: 40px;
+        }
+
+        .friend-img {
+            width: 200px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 0 20px rgba(0, 188, 212, 0.4);
+            margin-bottom: 25px;
+        }
+
+        .message-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .message-title {
+            color: #ef4444;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .message-text {
+            color: #f3f4f6;
+            font-size: 1.05rem;
+        }
+
+        .signature {
+            display: block;
+            margin-top: 10px;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1f293d;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 50%;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1f293d;
+            margin-bottom: 40px;
+        }
+
+        .skill-container {
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            background: #232d3f;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .skill-per {
+            background: linear-gradient(90deg, #00bcd4, #0072ff);
+            height: 100%;
+            border-radius: 6px;
+            transition: width 1s ease-in-out;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1f293d;
+        }
+
+        .email-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #00bcd4, #0072ff);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .email-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 188, 212, 0.5);
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .friend-card, .about-section, .skills-section, .contact-section { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="friend-card">
+            <img src="abir.jpg" alt="Abir" class="friend-img">
+            
+            <div class="message-box">
+                <div class="message-title">অভিভাবকদের প্রতি বার্তা:</div>
+                <div class="message-text">
+                    আসসালামু আলাইকুম, যদি আপনি আবির এর প্যারেন্ট হন তাহলে একটা কথা বলতে চাচ্ছি যে ও ঠিক মতো পড়ালেখা করছে নাকি এটা আপনারা খেয়াল রাখছেন নাকি না দয়া করে খেয়াল রাখিবেন।
+                </div>
+                <span class="signature">- FAHIMDEVV</span>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>About Me</h2>
+            <div class="info-grid" style="margin-top: 15px;">
+                <div class="info-item">
+                    <div class="info-label">Name</div>
+                    <div class="info-value">MD FAHIM</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Age</div>
+                    <div class="info-value">14 Years</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Profession</div>
+                    <div class="info-value">Student</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Location</div>
+                    <div class="info-value">Banani, Dhaka</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <h2>My Skills</h2>
+            <div style="margin-top: 15px;">
+                <div class="skill-container">
+                    <div class="skill-info">
+                        <span>HTML / CSS</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-per" style="width: 95%;"></div></div>
+                </div>
+
+                <div class="skill-container">
+                    <div class="skill-info">
+                        <span>JavaScript</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-per" style="width: 90%;"></div></div>
+                </div>
+
+                <div class="skill-container">
+                    <div class="skill-info">
+                        <span>Robotics / Arduino</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-per" style="width: 85%;"></div></div>
+                </div>
+
+                <div class="skill-container">
+                    <div class="skill-info">
+                        <span>Python</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-per" style="width: 80%;"></div></div>
+                </div>
+
+                <div class="skill-container">
+                    <div class="skill-info">
+                        <span>Web Development</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-per" style="width: 88%;"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h2>Contact Me</h2>
+            <p style="color: var(--text-muted); margin-top: 10px;">যেকোনো প্রয়োজনে আমার সাথে সরাসরি ইমেইলে যোগাযোগ করতে পারেন।</p>
+            <a href="mailto:fahimdevvofficial@gmail.com" class="email-link">fahimdevvofficial@gmail.com</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
